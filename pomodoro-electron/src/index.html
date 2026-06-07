@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>🍅 番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶栏：模式 + 统计 -->
+    <header id="top-bar">
+      <span id="mode-label">专注</span>
+      <span id="stats-label">今日: 0  |  累计: 0</span>
+    </header>
+
+    <!-- 计时器主体 -->
+    <main id="timer-section">
+      <div id="canvas-wrapper">
+        <canvas id="timer-canvas" width="280" height="280"></canvas>
+        <div id="time-display">25:00</div>
+      </div>
+
+      <p id="sub-label">按 空格键 开始</p>
+      <p id="count-label"></p>
+
+      <!-- 控制按钮 -->
+      <div id="btn-group">
+        <button id="main-btn" class="btn btn-primary">开始</button>
+        <button id="reset-btn" class="btn btn-secondary">重置</button>
+      </div>
+
+      <!-- 模式切换 -->
+      <div id="mode-group">
+        <button class="mode-btn active" data-mode="work">专注</button>
+        <button class="mode-btn" data-mode="short">短休</button>
+        <button class="mode-btn" data-mode="long">长休</button>
+      </div>
+    </main>
+
+    <!-- 任务区域 -->
+    <section id="task-section">
+      <div id="task-header">📋 任务</div>
+      <div id="task-input-row">
+        <input type="text" id="task-input" placeholder="输入任务，回车添加" maxlength="100">
+        <button id="task-add-btn">＋</button>
+      </div>
+      <div id="task-list"></div>
+    </section>
+
+    <!-- 底栏 -->
+    <footer id="bottom-bar">
+      <button id="settings-btn">⚙ 设置</button>
+      <label id="topmost-label">
+        <input type="checkbox" id="topmost-check"> 置顶
+      </label>
+    </footer>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div id="settings-overlay" class="overlay hidden">
+    <div id="settings-panel">
+      <h2>设置</h2>
+      <div class="setting-row">
+        <label>专注时长 (分钟)</label>
+        <input type="number" id="s-work" min="1" max="120" value="25">
+      </div>
+      <div class="setting-row">
+        <label>短休息 (分钟)</label>
+        <input type="number" id="s-short" min="1" max="30" value="5">
+      </div>
+      <div class="setting-row">
+        <label>长休息 (分钟)</label>
+        <input type="number" id="s-long" min="1" max="60" value="15">
+      </div>
+      <div class="setting-row">
+        <label>长休息间隔 (个番茄)</label>
+        <input type="number" id="s-interval" min="1" max="10" value="4">
+      </div>
+      <div class="setting-row">
+        <label>启用提示音</label>
+        <input type="checkbox" id="s-sound" checked>
+      </div>
+      <div class="setting-actions">
+        <button id="settings-save" class="btn btn-primary">保存</button>
+        <button id="settings-cancel" class="btn btn-secondary">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="timer.js"></script>
+  <script src="tasks.js"></script>
+  <script src="settings.js"></script>
+  <script src="stats.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
